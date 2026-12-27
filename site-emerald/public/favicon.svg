@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Northwind">
+  <rect width="32" height="32" rx="9" fill="#06110e"/>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="8.5" fill="none" stroke="#c8a469" stroke-opacity="0.45"/>
+  <g fill="none" stroke="#f2eadc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 8 V24"/><path d="M23 8 L14.5 16 L23 24"/>
+  </g>
+  <circle cx="14.5" cy="16" r="3" fill="#06110e" stroke="#c8a469" stroke-width="2.2"/>
+</svg>

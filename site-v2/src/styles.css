@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Indigo Signal - the second Northwind design.
+   Seven rooms on a consultancy floor at night: deep navy architecture, glass,
+   and holographic data as the light. Electric violet carries the brand, amber
+   carries attention. Where v1 (Orchard Lab) is flat, light and editorial, this
+   is volumetric, cinematic and interactive. Same brand, opposite register.
+   --------------------------------------------------------------------------- */
+@theme {
+  --color-night: #0b1020;
+  --color-night-2: #141b34;
+  --color-bark: #232b4d;
+  --color-cream: #eef1ff;
+  --color-glow: #6c5cff;
+  --color-lantern: #ffb020;
+  --color-water: #22d3ee;
+  --color-blossom: #fb7185;
+  --color-soil: #1a1f3a;
+
+  --font-sans: "Figtree", "Segoe UI", sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-night);
+  color: var(--color-cream);
+  scroll-behavior: auto;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-night);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--color-glow);
+  color: var(--color-night);
+}
+
+/* Atmosphere -------------------------------------------------------------- */
+
+/* The canvas sits behind everything; content floats over it in this vignette. */
+.vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(4, 7, 18, 0.78) 100%);
+}
+
+/* Film grain keeps the 3D from looking plasticky. */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+}
+
+/* Glass panel: the standard content surface. */
+.lantern-glass {
+  background: linear-gradient(145deg, rgba(245, 239, 226, 0.09), rgba(245, 239, 226, 0.02));
+  border: 1px solid rgba(245, 239, 226, 0.16);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  box-shadow: inset 0 1px 0 rgba(245, 239, 226, 0.12), 0 24px 60px -30px rgba(0, 0, 0, 0.8);
+}
+
+.hairline {
+  border-color: rgba(245, 239, 226, 0.16);
+}
+
+.glow-text {
+  text-shadow: 0 0 28px color-mix(in srgb, currentColor 55%, transparent);
+}
+
+/* Hotspot marker that invites a click. */
+.hotspot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--hs, #6c5cff) 70%, transparent);
+  background: color-mix(in srgb, var(--hs, #6c5cff) 16%, transparent);
+  backdrop-filter: blur(6px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+}
+.hotspot::after {
+  content: "";
+  position: absolute;
+  inset: -0.4rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--hs, #6c5cff) 45%, transparent);
+  animation: ping 2.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.hotspot:hover,
+.hotspot[aria-expanded="true"] {
+  transform: scale(1.14);
+  background: color-mix(in srgb, var(--hs, #6c5cff) 32%, transparent);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.measure {
+  max-width: 60ch;
+}
+
+.figure {
+  font-family: var(--font-serif);
+  font-variation-settings: "SOFT" 60, "WONK" 1;
+  font-feature-settings: "tnum" 1;
+}
+
+/* The station rail down the side of the journey. */
+.rail-dot {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s ease, border-color 0.4s ease;
+}
+
+@keyframes ping {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -22px, 0);
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lantern);
+  outline-offset: 3px;
+}
+
+.custom-cursor-on,
+.custom-cursor-on a,
+.custom-cursor-on button {
+  cursor: none;
+}
+
+/* Reveal directive start state (JS adds .rv-ready so no-JS still shows content) */
+.rv-ready [appReveal],
+.rv-ready .rv {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .hotspot::after {
+    animation: none;
+  }
+}

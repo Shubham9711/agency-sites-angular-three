@@ -1,0 +1,696 @@
+/* ===========================================================================
+   Northwind Advisory -- "THE GATE"
+   Monochrome, near-black, motion-led. All shared CSS lives in this file.
+
+   Deliberate rule for this project: component @Component({ styles: [...] })
+   arrays are NOT used anywhere. Angular compiles component styles with an
+   extra [_ngcontent-*] attribute selector, which raises specificity to
+   (0,1,1) and silently beats Tailwind utility classes at (0,1,0). Every
+   custom rule below sits in @layer components so the utilities layer, which
+   Tailwind emits last, always wins.
+   =========================================================================== */
+
+@import "tailwindcss";
+
+@theme {
+  /* ---- Monochrome ramp. Warm-neutral, not blue-grey. ------------------- */
+  --color-void: #070707;
+  --color-pitch: #0c0c0c;
+  --color-coal: #121212;
+  --color-char: #181818;
+  --color-iron: #222222;
+  --color-ash: #333333;
+  /* Each grey below is chosen for its contrast on --color-void:
+     steel 3.5:1 (large text and de-emphasised figures only),
+     smoke 5.6:1, haze 7.9:1, bone 15.9:1, signal 6.5:1. */
+  --color-steel: #6a6660;
+  --color-smoke: #8b8780;
+  --color-haze: #a6a29b;
+  --color-bone: #e7e4df;
+  --color-chalk: #f7f6f4;
+
+  /* ---- The single accent. Used on under 5% of painted pixels: the
+         primary CTA, the cursor's active ring, one hairline per section
+         marker, and 1.5% of the canvas particles. ------------------------ */
+  --color-signal: #ff5a1f;
+
+  --font-display: "Instrument Serif", "Times New Roman", Times, serif;
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --gate-shell: clamp(1.25rem, 5vw, 5.5rem);
+  }
+
+  * {
+    min-width: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: #070707;
+  }
+
+  body {
+    margin: 0;
+    background: #070707;
+    color: #e7e4df;
+    font-family: var(--font-sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, p, figure, blockquote, dl, dd {
+    margin: 0;
+  }
+
+  ul, ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  input, textarea, select {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* Focus is never removed. The custom cursor hides the native pointer, so
+     keyboard affordance has to stay loud. */
+  :focus-visible {
+    outline: 2px solid #ff5a1f;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #ff5a1f;
+    color: #070707;
+  }
+
+  ::placeholder {
+    color: #6a6660;
+    opacity: 1;
+  }
+}
+
+@layer components {
+
+  /* ---------------------------------------------------------------------
+     Layout shell
+     --------------------------------------------------------------------- */
+  .shell {
+    width: 100%;
+    max-width: 1560px;
+    margin-inline: auto;
+    padding-inline: var(--gate-shell);
+  }
+
+  .rule-t {
+    border-top: 1px solid #1a1a1a;
+  }
+
+  .rule-b {
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  /* Machine detail line, e.g. "[ 03 / 07 ] THE ENGINE ROOM" */
+  .machine {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 0.625rem;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: #8b8780;
+  }
+
+  .machine-lg {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 0.6875rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: #a6a29b;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 0.93;
+    letter-spacing: -0.015em;
+  }
+
+  .display-em {
+    font-style: italic;
+    color: #f7f6f4;
+  }
+
+  /* ---------------------------------------------------------------------
+     Split text. Hidden states are applied by JS only (never here), so a
+     failed script can never leave a headline invisible.
+     --------------------------------------------------------------------- */
+  .sp-word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .sp-char {
+    display: inline-block;
+    transform-origin: 50% 100%;
+    will-change: transform, opacity;
+  }
+
+  /* ---------------------------------------------------------------------
+     Texture: film grain, scanlines, vignette. Fixed, inert overlays.
+     --------------------------------------------------------------------- */
+  /* Above the content, below the header: the vignette must not dim the
+     wordmark or the nav. */
+  .texture {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    pointer-events: none;
+  }
+
+  .texture-grain {
+    position: absolute;
+    inset: -100%;
+    width: 300%;
+    height: 300%;
+    opacity: 0.05;
+    /* feTurbulence then saturate 0: monochrome grain, not colour speckle. */
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.82%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E");
+    animation: grain-shift 0.7s steps(1) infinite;
+  }
+
+  .texture-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(140% 104% at 50% 44%, rgba(0, 0, 0, 0) 46%, rgba(0, 0, 0, 0.16) 82%, rgba(0, 0, 0, 0.38) 100%);
+  }
+
+  .texture-scan {
+    position: absolute;
+    inset: 0;
+    opacity: 0.55;
+    background-image: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.014) 0 1px, rgba(0, 0, 0, 0) 1px 3px);
+  }
+
+  @keyframes grain-shift {
+    0% { transform: translate3d(0, 0, 0); }
+    20% { transform: translate3d(-6%, 4%, 0); }
+    40% { transform: translate3d(4%, -7%, 0); }
+    60% { transform: translate3d(-8%, -3%, 0); }
+    80% { transform: translate3d(7%, 6%, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+  }
+
+  /* ---------------------------------------------------------------------
+     Signature canvas host. Explicit fixed box: a display:block canvas with
+     no height collapses to zero and renders a 1x1 smear.
+     --------------------------------------------------------------------- */
+  .field-host {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .field-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ---------------------------------------------------------------------
+     Custom cursor. Only mounted for fine pointers with motion allowed.
+     --------------------------------------------------------------------- */
+  /* Above the preloader (120): with cursor:none set on <html>, a cursor layer
+     underneath it would leave the SKIP button with no pointer at all. */
+  .cursor-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 130;
+    pointer-events: none;
+  }
+
+  .cursor-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 42px;
+    height: 42px;
+    margin: -21px 0 0 -21px;
+    border: 1px solid rgba(231, 228, 223, 0.42);
+    border-radius: 999px;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+    will-change: transform;
+  }
+
+  .cursor-ring[data-state="active"] {
+    border-color: #ff5a1f;
+    background-color: rgba(255, 90, 31, 0.07);
+  }
+
+  .cursor-dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    margin: -2.5px 0 0 -2.5px;
+    border-radius: 999px;
+    background: #f7f6f4;
+    will-change: transform;
+  }
+
+  /* Positioned at the pointer, offset clear of the ring, and never scaled -
+     so the type stays crisp whatever the ring is doing. */
+  .cursor-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding-left: 38px;
+    transform-origin: 0 50%;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: #ff5a1f;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    will-change: transform;
+  }
+
+  .cursor-label[data-state="active"] {
+    opacity: 1;
+  }
+
+  html.gate-cursor,
+  html.gate-cursor body,
+  html.gate-cursor a,
+  html.gate-cursor button,
+  html.gate-cursor [role="button"] {
+    cursor: none;
+  }
+
+  /* Text entry always keeps a real caret. */
+  html.gate-cursor input,
+  html.gate-cursor textarea,
+  html.gate-cursor select {
+    cursor: auto;
+  }
+
+  /* ---------------------------------------------------------------------
+     Preloader
+     --------------------------------------------------------------------- */
+  /* The root is transparent: the two blades supply the black, so sliding them
+     apart genuinely opens onto the hero rather than cross-fading over it. */
+  .pre {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: grid;
+    place-items: center;
+    background: transparent;
+  }
+
+  .pre-blade {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50.5%;
+    background: #070707;
+    will-change: transform;
+  }
+
+  .pre-blade-top { top: 0; }
+  .pre-blade-bottom { bottom: 0; }
+
+  .pre-seam {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 1px;
+    width: 0;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(90deg, rgba(247, 246, 244, 0) 0%, #f7f6f4 50%, rgba(247, 246, 244, 0) 100%);
+    box-shadow: 0 0 22px 2px rgba(247, 246, 244, 0.26);
+  }
+
+  .pre-bar {
+    position: relative;
+    width: min(260px, 54vw);
+    height: 1px;
+    background: #222222;
+    overflow: hidden;
+  }
+
+  .pre-bar-fill {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform: scaleX(0);
+    background: #e7e4df;
+  }
+
+  /* ---------------------------------------------------------------------
+     Marquee
+     --------------------------------------------------------------------- */
+  .marquee {
+    position: relative;
+    display: flex;
+    width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-right: clamp(2rem, 5vw, 5rem);
+    will-change: transform;
+  }
+
+  /* ---------------------------------------------------------------------
+     Interactive affordances
+     --------------------------------------------------------------------- */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.0625rem 1.875rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    border: 1px solid #333333;
+    color: #e7e4df;
+    overflow: hidden;
+    isolation: isolate;
+    transition: color 0.35s ease, border-color 0.35s ease;
+  }
+
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: translateY(101%);
+    background: #e7e4df;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn:hover,
+  .btn:focus-visible {
+    color: #070707;
+    border-color: #e7e4df;
+  }
+
+  .btn:hover::after,
+  .btn:focus-visible::after {
+    transform: translateY(0);
+  }
+
+  .btn-signal {
+    border-color: #ff5a1f;
+    color: #ff5a1f;
+  }
+
+  .btn-signal::after {
+    background: #ff5a1f;
+  }
+
+  .btn-signal:hover,
+  .btn-signal:focus-visible {
+    color: #070707;
+    border-color: #ff5a1f;
+  }
+
+  .magnet-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+  }
+
+  /* Underline that draws in. Used on text links. */
+  .link-draw {
+    position: relative;
+    display: inline-block;
+  }
+
+  .link-draw::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.2em;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .link-draw:hover::after,
+  .link-draw:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* ---------------------------------------------------------------------
+     Pillar rows
+     --------------------------------------------------------------------- */
+  .pillar {
+    position: relative;
+    display: block;
+    isolation: isolate;
+  }
+
+  .pillar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, #131313 0%, #0b0b0b 100%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .pillar:hover::before,
+  .pillar:focus-visible::before {
+    opacity: 1;
+  }
+
+  .pillar-mark {
+    display: block;
+    height: 1px;
+    width: 100%;
+    background: #ff5a1f;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pillar:hover .pillar-mark,
+  .pillar:focus-visible .pillar-mark {
+    transform: scaleX(1);
+  }
+
+  /* ---------------------------------------------------------------------
+     Accordion: grid-rows trick, no height measuring
+     --------------------------------------------------------------------- */
+  .acc-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .acc-panel[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+
+  .acc-clip {
+    overflow: hidden;
+  }
+
+  /* ---------------------------------------------------------------------
+     Image frames. Aspect ratio is declared to match the crop requested
+     from the image host, so nothing is letterboxed or squashed.
+     --------------------------------------------------------------------- */
+  .frame {
+    position: relative;
+    overflow: hidden;
+    background: #121212;
+    border: 1px solid #1a1a1a;
+  }
+
+  .frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.06) brightness(0.76);
+  }
+
+  .frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(7, 7, 7, 0.08) 0%, rgba(7, 7, 7, 0.58) 100%);
+  }
+
+  /* ---------------------------------------------------------------------
+     Form
+     --------------------------------------------------------------------- */
+  .field {
+    width: 100%;
+    padding: 0.9375rem 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #222222;
+    transition: border-color 0.3s ease;
+  }
+
+  .field:hover {
+    border-color: #4a4a4a;
+  }
+
+  .field:focus {
+    border-color: #e7e4df;
+    outline: none;
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: #ff5a1f;
+  }
+
+  /* Native dropdown options are painted by the OS, so give them a readable
+     pair rather than relying on color-scheme alone. */
+  select.field option {
+    background: #121212;
+    color: #e7e4df;
+  }
+
+  /* ---------------------------------------------------------------------
+     Skip link
+     --------------------------------------------------------------------- */
+  .skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 200;
+    padding: 0.625rem 1rem;
+    background: #f7f6f4;
+    color: #070707;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transform: translateY(-200%);
+    transition: transform 0.2s ease;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+}
+
+/* ===========================================================================
+   Reduced motion. Every word stays present and legible; only movement goes.
+   The preloader animation, the custom cursor, parallax and the canvas are all
+   switched off in TypeScript as well -- this block is the CSS half.
+   =========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .texture-grain {
+    animation: none;
+  }
+
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .marquee {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  /* The duplicate track only exists to make the loop seamless. With the loop
+     off it is just the same list twice, so drop it. */
+  .marquee-track[aria-hidden="true"] {
+    display: none;
+  }
+
+  .acc-panel {
+    transition: none;
+  }
+
+  .btn::after,
+  .link-draw::after,
+  .pillar::before,
+  .pillar-mark {
+    transition: none;
+  }
+
+  .sp-char {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    will-change: auto;
+  }
+
+  .cursor-layer,
+  .field-host {
+    display: none;
+  }
+
+  html.gate-cursor,
+  html.gate-cursor body {
+    cursor: auto;
+  }
+}
+
+/* Touch and coarse pointers: no custom cursor. */
+@media (hover: none), (pointer: coarse) {
+  .cursor-layer {
+    display: none;
+  }
+
+  html.gate-cursor,
+  html.gate-cursor body {
+    cursor: auto;
+  }
+}

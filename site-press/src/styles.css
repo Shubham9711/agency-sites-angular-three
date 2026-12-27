@@ -1,0 +1,745 @@
+@import "tailwindcss";
+
+/* ===========================================================================
+   THE PRESS - editorial skeleton for Northwind Advisory.
+   Palette: "Newsprint & Oxide". Warm uncoated paper, near-black ink, a single
+   oxide-red accent and seven muted section inks. Deliberately light, warm and
+   printed-feeling so it cannot be mistaken for a deep-navy or dark-emerald site.
+   =========================================================================== */
+
+@theme {
+  /* --- surfaces --------------------------------------------------------- */
+  --color-paper: #f5f1e8;
+  --color-paper-2: #ece6d9;
+  --color-paper-3: #e1dac7;
+  --color-ink: #15120d;
+  --color-ink-2: #3b362c;
+  --color-ink-3: #6b6456;
+  --color-rule: #cec5b0;
+  --color-rule-soft: #ded6c3;
+
+  /* --- accents ---------------------------------------------------------- */
+  --color-oxide: #a93a1d;
+  --color-oxide-deep: #7d2a12;
+
+  /* seven section inks, one per pillar */
+  --color-ink-ochre: #8a5a1b;
+  --color-ink-teal: #1d5150;
+  --color-ink-blue: #2b3f66;
+  --color-ink-oxide: #a93a1d;
+  --color-ink-graphite: #4b4753;
+  --color-ink-plum: #7c3a59;
+  --color-ink-iris: #4a4a7a;
+
+  /* --- typography ------------------------------------------------------- */
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-body: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --text-hed-1: clamp(2.6rem, 8.2vw, 6rem);
+  --text-hed-1--line-height: 0.94;
+  --text-hed-1--letter-spacing: -0.022em;
+  --text-hed-1--font-weight: 500;
+
+  --text-hed-2: clamp(1.95rem, 5vw, 3.4rem);
+  --text-hed-2--line-height: 1.02;
+  --text-hed-2--letter-spacing: -0.018em;
+  --text-hed-2--font-weight: 500;
+
+  --text-hed-3: clamp(1.4rem, 3.1vw, 2.1rem);
+  --text-hed-3--line-height: 1.12;
+  --text-hed-3--letter-spacing: -0.012em;
+  --text-hed-3--font-weight: 500;
+
+  --text-hed-4: clamp(1.15rem, 2vw, 1.45rem);
+  --text-hed-4--line-height: 1.22;
+  --text-hed-4--letter-spacing: -0.008em;
+  --text-hed-4--font-weight: 600;
+
+  --text-dek: clamp(1.18rem, 2.3vw, 1.65rem);
+  --text-dek--line-height: 1.38;
+  --text-dek--letter-spacing: -0.006em;
+
+  --text-read: 1.0625rem;
+  --text-read--line-height: 1.68;
+
+  --text-read-lg: clamp(1.0625rem, 1.25vw, 1.1875rem);
+  --text-read-lg--line-height: 1.7;
+
+  --text-meta: 0.6875rem;
+  --text-meta--line-height: 1.5;
+  --text-meta--letter-spacing: 0.14em;
+
+  --text-meta-lg: 0.78125rem;
+  --text-meta-lg--line-height: 1.5;
+  --text-meta-lg--letter-spacing: 0.1em;
+}
+
+/* ===========================================================================
+   Base
+   =========================================================================== */
+@layer base {
+  :root {
+    color-scheme: light;
+    --masthead-h: 68px;
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --masthead-h: 76px;
+    }
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Anything targeted by a fragment clears the fixed masthead. */
+    scroll-padding-top: calc(var(--masthead-h) + 24px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-read);
+    line-height: 1.68;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-oxide);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-oxide);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* ===========================================================================
+   Components - every typographic rule lives here, in a class selector.
+   Nothing is declared inside an Angular component, so an encapsulated element
+   selector can never out-specify a utility class.
+   =========================================================================== */
+@layer components {
+  /* --- page frame ------------------------------------------------------- */
+  .shell {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .shell {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .shell {
+      padding-inline: 3rem;
+    }
+  }
+
+  .measure {
+    max-width: 38rem;
+  }
+
+  .measure-wide {
+    max-width: 46rem;
+  }
+
+  /* --- rules ------------------------------------------------------------ */
+  .rule {
+    border: 0;
+    border-top: 1px solid var(--color-rule);
+    margin: 0;
+  }
+
+  .rule-thick {
+    border: 0;
+    border-top: 3px solid var(--color-ink);
+    margin: 0;
+  }
+
+  .rule-hair {
+    border: 0;
+    border-top: 1px solid var(--color-rule-soft);
+    margin: 0;
+  }
+
+  /* --- labels and folios ------------------------------------------------ */
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--color-ink-3);
+  }
+
+  .kicker-ink {
+    color: var(--color-ink);
+  }
+
+  .folio {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .folio-xl {
+    font-family: var(--font-mono);
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    font-weight: 400;
+  }
+
+  /* --- running text ----------------------------------------------------- */
+  .copy {
+    font-size: var(--text-read-lg);
+    line-height: 1.72;
+    color: var(--color-ink-2);
+  }
+
+  .copy-tight {
+    font-size: var(--text-read);
+    line-height: 1.62;
+    color: var(--color-ink-2);
+  }
+
+  .dek {
+    font-size: var(--text-dek);
+    line-height: 1.38;
+    font-weight: 300;
+    color: var(--color-ink-2);
+  }
+
+  .standfirst {
+    font-size: var(--text-dek);
+    line-height: 1.36;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--color-ink);
+  }
+
+  /* Drop cap on the opening paragraph of an article. */
+  .dropcap::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 3.55em;
+    line-height: 0.82;
+    padding-right: 0.08em;
+    padding-top: 0.06em;
+    margin-bottom: -0.08em;
+    color: var(--color-ink);
+  }
+
+  /* --- pull quote ------------------------------------------------------- */
+  .pull {
+    font-size: clamp(1.45rem, 3.4vw, 2.3rem);
+    line-height: 1.16;
+    letter-spacing: -0.016em;
+    font-weight: 400;
+    color: var(--color-ink);
+    border-top: 3px solid currentColor;
+    border-bottom: 1px solid var(--color-rule);
+    padding-block: 1.1rem 1.2rem;
+  }
+
+  /* --- margin side note ------------------------------------------------- */
+  .sidenote {
+    border-top: 1px solid var(--color-rule);
+    padding-top: 0.7rem;
+  }
+
+  .sidenote-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .sidenote-body {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--color-ink-2);
+    margin-top: 0.35rem;
+  }
+
+  /* --- links ------------------------------------------------------------ */
+  .link {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color 0.2s ease, color 0.2s ease;
+  }
+
+  .link:hover {
+    color: var(--color-oxide);
+    text-decoration-color: var(--color-oxide);
+  }
+
+  .link-quiet {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Editorial "read on" link with a rule that fills on hover. */
+  .readon {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-meta-lg);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--color-ink);
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--color-ink);
+    transition: color 0.2s ease, border-color 0.2s ease, gap 0.2s ease;
+  }
+
+  .readon:hover {
+    color: var(--color-oxide);
+    border-color: var(--color-oxide);
+    gap: 0.85rem;
+  }
+
+  /* --- buttons ---------------------------------------------------------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-meta-lg);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 0.95rem 1.6rem;
+    border: 1px solid var(--color-ink);
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn:hover {
+    background-color: var(--color-oxide);
+    border-color: var(--color-oxide);
+    color: var(--color-paper);
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--color-ink);
+  }
+
+  .btn-ghost:hover {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  /* --- forms ------------------------------------------------------------ */
+  .field-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--color-ink-3);
+    margin-bottom: 0.45rem;
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    background-color: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-rule);
+    padding: 0.6rem 0;
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--color-ink);
+    border-radius: 0;
+    transition: border-color 0.2s ease;
+  }
+
+  .field:hover {
+    border-bottom-color: var(--color-ink-3);
+  }
+
+  .field:focus {
+    outline: none;
+    border-bottom-color: var(--color-oxide);
+  }
+
+  .field:focus-visible {
+    outline: 2px solid var(--color-oxide);
+    outline-offset: 4px;
+  }
+
+  select.field {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--color-ink-3) 50%),
+      linear-gradient(135deg, var(--color-ink-3) 50%, transparent 50%);
+    background-position: calc(100% - 11px) 1.15rem, calc(100% - 6px) 1.15rem;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 1.75rem;
+  }
+
+  textarea.field {
+    resize: vertical;
+    min-height: 7rem;
+  }
+
+  .field-error {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-oxide);
+    margin-top: 0.45rem;
+  }
+
+  /* --- tables ----------------------------------------------------------- */
+  .table-press {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .table-press caption {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+    padding-bottom: 0.9rem;
+  }
+
+  .table-press th,
+  .table-press td {
+    padding: 0.9rem 1rem 0.9rem 0;
+    border-bottom: 1px solid var(--color-rule-soft);
+    vertical-align: top;
+  }
+
+  .table-press thead th {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--color-ink-3);
+    border-bottom: 2px solid var(--color-ink);
+  }
+
+  .table-press tbody th {
+    font-weight: 600;
+    font-size: 1.0625rem;
+    color: var(--color-ink);
+  }
+
+  .table-press td {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--color-ink-2);
+  }
+
+  /* --- FAQ disclosure --------------------------------------------------- */
+  .faq-item {
+    border-bottom: 1px solid var(--color-rule-soft);
+  }
+
+  .faq-summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    list-style: none;
+    cursor: pointer;
+    padding: 1.15rem 0;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height: 1.3;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  .faq-summary:hover {
+    color: var(--color-oxide);
+  }
+
+  .faq-sign {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    line-height: 1;
+    flex: none;
+    color: var(--color-ink-3);
+    transition: transform 0.25s ease;
+  }
+
+  details[open] > .faq-summary .faq-sign {
+    transform: rotate(45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-sign {
+      transition: none;
+    }
+  }
+
+  /* --- figures ---------------------------------------------------------- */
+  /* One photographic treatment across the whole title: slightly desaturated,
+     a touch more contrast, and a warm multiply wash so every photograph sits
+     on the paper rather than on top of it. The frame's aspect-ratio is always
+     set from the file's own pixel dimensions, so object-cover crops nothing. */
+  .photo-frame {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-paper-2);
+  }
+
+  .photo-frame > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.8) contrast(1.06);
+    transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1), filter 0.6s ease;
+  }
+
+  .photo-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to bottom, rgba(169, 58, 29, 0.06), rgba(21, 18, 13, 0.08));
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  .photo-hover:hover .photo-frame > img,
+  .photo-hover:focus-visible .photo-frame > img {
+    transform: scale(1.025);
+    filter: saturate(0.95) contrast(1.03);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photo-frame > img {
+      transition: none;
+    }
+
+    .photo-hover:hover .photo-frame > img,
+    .photo-hover:focus-visible .photo-frame > img {
+      transform: none;
+    }
+  }
+
+  .figcredit {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+
+  .figcaption {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    font-style: italic;
+    color: var(--color-ink-2);
+  }
+
+  /* Used by the shared wordmark component. */
+  .mono {
+    font-family: var(--font-mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .text-night {
+    color: var(--color-ink);
+  }
+
+  .text-cream {
+    color: var(--color-paper);
+  }
+
+  /* --- masthead --------------------------------------------------------- */
+  .masthead {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background-color: color-mix(in srgb, var(--color-paper) 92%, transparent);
+    backdrop-filter: saturate(1.2) blur(10px);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .navlink {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta-lg);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--color-ink-2);
+    padding-block: 0.35rem;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .navlink:hover {
+    color: var(--color-ink);
+    border-bottom-color: var(--color-rule);
+  }
+
+  .navlink-active {
+    color: var(--color-ink);
+    border-bottom-color: var(--color-oxide);
+  }
+
+  /* --- sticky table of contents ---------------------------------------- */
+  .toc-link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    width: 100%;
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: var(--text-meta-lg);
+    letter-spacing: 0.06em;
+    color: var(--color-ink-3);
+    padding: 0.42rem 0 0.42rem 0.75rem;
+    border-left: 2px solid var(--color-rule-soft);
+    transition: color 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+    background: none;
+  }
+
+  .toc-link:hover {
+    color: var(--color-ink);
+    border-left-color: var(--color-ink-3);
+  }
+
+  .toc-link[aria-current="true"] {
+    color: var(--color-ink);
+    border-left-color: var(--color-oxide);
+    font-weight: 500;
+  }
+
+  /* --- misc ------------------------------------------------------------- */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100%;
+    z-index: 200;
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    padding: 0.75rem 1.15rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-meta-lg);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .skip-link:focus {
+    top: 0.75rem;
+  }
+
+  .paper-grain {
+    background-image: radial-gradient(circle at 1px 1px, rgba(21, 18, 13, 0.055) 1px, transparent 0);
+    background-size: 4px 4px;
+  }
+}
+
+/* ===========================================================================
+   Reveal: the element is VISIBLE by default. The hidden state is only ever
+   applied by the directive at runtime, which also guarantees a reveal via an
+   immediate in-viewport check and a timeout guard. No content can get stuck
+   at opacity 0 waiting for an observer that never fires.
+   =========================================================================== */
+.rv {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.rv-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.65s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv,
+  .rv-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Route change cross-fade - short, restrained, skipped if motion is reduced. */
+.route-enter {
+  animation: route-in 0.38s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes route-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-enter {
+    animation: none;
+  }
+}

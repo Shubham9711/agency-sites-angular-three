@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   After Hours - the emerald Northwind design.
+
+   A serious advisory firm's floor late in the evening. Deep emerald graphite
+   architecture, warm lamplight pooling on real surfaces, brushed brass, dark
+   wood and glass. The green is jewel-toned and material - malachite, bottle
+   glass, oxidised bronze - and never foliage.
+
+   Where the navy design (Indigo Signal) is cool, electric and tech-forward,
+   this one is warm, heavy and human: editorial type, hard rules, full-bleed
+   photography, and light that comes from lamps rather than from screens.
+
+   Token names are fixed, because hundreds of utility classes depend on them.
+   Only the values are this design's own:
+
+     night    page base, emerald graphite at the edge of black
+     night-2  raised surface: section bands, panels
+     bark     mid surface: rules, borders, dark wood-green
+     cream    warm paper, the body colour
+     glow     brushed brass - the brand accent and primary action
+     lantern  lamplight amber - attention, focus, highlights
+     water    malachite jade - data, measurement
+     blossom  terracotta - errors, struck-through options
+     soil     deepest surface, under everything
+   --------------------------------------------------------------------------- */
+@theme {
+  --color-night: #06110e;
+  --color-night-2: #0c1f19;
+  --color-bark: #16332a;
+  --color-cream: #f2eadc;
+  --color-glow: #c8a469;
+  --color-lantern: #f0b860;
+  --color-water: #3fae9a;
+  --color-blossom: #d9735f;
+  --color-soil: #030b09;
+
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-night);
+  color: var(--color-cream);
+  scroll-behavior: auto;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-night);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--color-glow);
+  color: var(--color-night);
+}
+
+/* Atmosphere -------------------------------------------------------------- */
+
+/* The canvas sits behind everything; content floats over it in this vignette. */
+.vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 34%, rgba(3, 11, 9, 0.82) 100%);
+}
+
+/* Film grain keeps the 3D and the photography from looking plasticky. */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.34;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+}
+
+/* A lamp pool: the warm fall of light this design uses instead of a glow. */
+.lamp-pool {
+  background:
+    radial-gradient(42% 52% at 18% 8%, rgba(240, 184, 96, 0.16), transparent 68%),
+    radial-gradient(55% 60% at 86% 96%, rgba(200, 164, 105, 0.1), transparent 72%);
+}
+
+/* The standard content surface: lacquered panel, brass hairline, lamp sheen. */
+.lantern-glass {
+  background:
+    linear-gradient(162deg, rgba(242, 234, 220, 0.07), rgba(242, 234, 220, 0.015) 58%),
+    linear-gradient(0deg, rgba(3, 11, 9, 0.55), rgba(3, 11, 9, 0.55));
+  border: 1px solid rgba(200, 164, 105, 0.2);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 234, 220, 0.09),
+    0 28px 70px -36px rgba(0, 0, 0, 0.92);
+}
+
+.hairline {
+  border-color: rgba(242, 234, 220, 0.13);
+}
+
+/* Rules do a lot of the work in this layout, so they are a real component. */
+.rule {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(200, 164, 105, 0.55), rgba(242, 234, 220, 0.1) 55%, transparent);
+}
+.rule-heavy {
+  height: 2px;
+  background: linear-gradient(90deg, rgba(200, 164, 105, 0.75), rgba(200, 164, 105, 0.12) 70%, transparent);
+}
+.rule-v {
+  width: 1px;
+  background: linear-gradient(180deg, rgba(200, 164, 105, 0.45), rgba(242, 234, 220, 0.06) 60%, transparent);
+}
+
+.glow-text {
+  text-shadow: 0 0 26px color-mix(in srgb, currentColor 42%, transparent);
+}
+
+/* Hotspot marker that invites a click. */
+.hotspot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--hs, #c8a469) 72%, transparent);
+  background: color-mix(in srgb, var(--hs, #c8a469) 18%, rgba(3, 11, 9, 0.6));
+  backdrop-filter: blur(6px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+}
+.hotspot::after {
+  content: "";
+  position: absolute;
+  inset: -0.4rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--hs, #c8a469) 45%, transparent);
+  animation: ping 2.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.hotspot:hover,
+.hotspot[aria-expanded="true"] {
+  transform: scale(1.14);
+  background: color-mix(in srgb, var(--hs, #c8a469) 36%, rgba(3, 11, 9, 0.4));
+}
+
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* The editorial label: wide-tracked sans, used where the navy design used
+   mono everywhere. It is the main thing that changes the page's rhythm. */
+.label {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+}
+
+/* Display type: heavier, tighter and larger than the navy scale. */
+.display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+
+.measure {
+  max-width: 62ch;
+}
+.measure-tight {
+  max-width: 46ch;
+}
+
+.figure {
+  font-family: var(--font-serif);
+  font-variation-settings: "SOFT" 60, "WONK" 1;
+  font-feature-settings: "tnum" 1;
+}
+
+/* A margin numeral, set large and low-contrast like a plate number. */
+.marginal {
+  font-family: var(--font-serif);
+  font-feature-settings: "tnum" 1;
+  line-height: 0.74;
+  letter-spacing: -0.04em;
+}
+
+/* The station rail down the side of the journey. */
+.rail-dot {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s ease, border-color 0.4s ease;
+}
+
+@keyframes ping {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -22px, 0);
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+/* The one piece of ambient motion in the DOM: a lamp that never sits still. */
+@keyframes lampbreath {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lantern);
+  outline-offset: 3px;
+}
+
+.custom-cursor-on,
+.custom-cursor-on a,
+.custom-cursor-on button {
+  cursor: none;
+}
+
+/* Reveal directive start state (JS adds .rv-ready so no-JS still shows content) */
+.rv-ready [appReveal],
+.rv-ready .rv {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .hotspot::after {
+    animation: none;
+  }
+}
